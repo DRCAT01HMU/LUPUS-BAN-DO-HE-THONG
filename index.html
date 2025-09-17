@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm nang Lupus Ban Đỏ Hệ Thống (SLE)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide-react@latest/dist/lucide-react.js"></script>
+    
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .section-title {
+            scroll-margin-top: 80px; /* Offset for sticky header */
+        }
+        .table-header {
+            background-color: #F3F4F6; /* gray-100 */
+        }
+        .dark .table-header {
+            background-color: #374151; /* gray-700 */
+        }
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d63384;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b02a6c;
+        }
+        /* Watermark Style */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: clamp(4rem, 12vw, 10rem); /* Responsive font size */
+            font-weight: bold;
+            color: #d63384; /* Theme color */
+            opacity: 0.07;
+            pointer-events: none; /* Make it unclickable and untargetable */
+            z-index: 9999; /* Ensure it's on top of all other content */
+            white-space: nowrap;
+        }
+        .dark .watermark {
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Header -->
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-pink-600 dark:text-pink-400">Cẩm nang Lupus Ban Đỏ Hệ Thống (SLE)</h1>
+        </header>
+
+        <!-- Sticky Navigation & Theme Toggle -->
+        <nav class="sticky-nav bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-md rounded-lg mb-8 p-4">
+            <div class="flex justify-between items-center">
+                <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm md:text-base">
+                    <a href="#overview" class="font-semibold text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors">1. Tổng quan</a>
+                    <a href="#manifestations" class="font-semibold text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors">2. Lâm sàng</a>
+                    <a href="#diagnostics" class="font-semibold text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors">3. Xét nghiệm</a>
+                    <a href="#criteria" class="font-semibold text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors">4. Tiêu chuẩn</a>
+                    <a href="#treatment" class="font-semibold text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors">5. Điều trị</a>
+                </div>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Content Sections -->
+        <main class="space-y-12">
+
+            <!-- 1. Tổng quan và Dịch tễ học -->
+            <section id="overview" class="section-title">
+                <h2 class="text-3xl font-bold mb-6 text-pink-700 dark:text-pink-500">1. Tổng quan và Dịch tễ học</h2>
+                <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow">
+                    <table class="w-full text-sm">
+                        <thead class="table-header">
+                            <tr>
+                                <th class="p-4 w-1/4">Yếu tố</th>
+                                <th class="p-4 w-3/4">Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                            <tr>
+                                <td class="p-4 font-semibold">Định nghĩa</td>
+                                <td class="p-4">Bệnh tự miễn mạn tính, tổn thương đa hệ thống, đặc trưng bởi sự sản xuất các tự kháng thể, đặc biệt là kháng thể kháng nhân (ANA), gây ra tình trạng viêm lan rộng.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Tỷ lệ mắc</td>
+                                <td class="p-4">Là một trong những bệnh khớp tự miễn phổ biến. Tỷ lệ mắc và độ nặng thay đổi theo chủng tộc và địa lý.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Đối tượng</td>
+                                <td class="p-4">Gặp chủ yếu ở phụ nữ trong độ tuổi sinh sản (15-45 tuổi). Tỷ lệ Nữ/Nam khoảng 9-10/1.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Bệnh sinh</td>
+                                <td class="p-4">Phức tạp, là kết quả của sự tương tác giữa các yếu tố: <br>
+                                    • <strong>Di truyền:</strong> Liên quan đến các gen HLA (DR2, DR3) và các gen miễn dịch khác.<br>
+                                    • <strong>Nội tiết:</strong> Estrogen đóng vai trò quan trọng.<br>
+                                    • <strong>Môi trường:</strong> Tia cực tím (UV), virus (EBV), thuốc, hút thuốc lá, silica.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 2. Các Biểu hiện Lâm sàng -->
+            <section id="manifestations" class="section-title">
+                <h2 class="text-3xl font-bold mb-6 text-pink-700 dark:text-pink-500">2. Các Biểu hiện Lâm sàng</h2>
+                <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow">
+                    <table class="w-full text-sm">
+                        <thead class="table-header">
+                            <tr>
+                                <th class="p-4">Hệ cơ quan</th>
+                                <th class="p-4">Tần suất</th>
+                                <th class="p-4">Biểu hiện chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                            <tr>
+                                <td class="p-4 font-semibold">Toàn thân</td>
+                                <td class="p-4">>90%</td>
+                                <td>Sốt, mệt mỏi (rất phổ biến và gây suy nhược), sụt cân, chán ăn.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Cơ xương khớp</td>
+                                <td class="p-4">>90%</td>
+                                <td>- <strong>Khớp:</strong> Viêm đa khớp đối xứng, không bào mòn (non-erosive), thường ở các khớp nhỏ (bàn tay, cổ tay).<br>- <strong>Bệnh khớp Jaccoud:</strong> Biến dạng khớp có thể nắn chỉnh được do lỏng lẻo dây chằng.<br>- <strong>Cơ:</strong> Đau cơ, yếu cơ gốc chi (viêm cơ hoặc do steroid).<br>- <strong>Xương:</strong> Hoại tử vô mạch (Avascular Necrosis - AVN), thường ở chỏm xương đùi.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Da & Niêm mạc</td>
+                                <td class="p-4">~80%</td>
+                                <td>- <strong>Cấp tính:</strong> Ban cánh bướm (malar rash).<br>- <strong>Bán cấp (SCLE):</strong> Ban dạng vảy nến hoặc hình nhẫn, không để lại sẹo.<br>- <strong>Mạn tính (DLE):</strong> Ban dạng đĩa, để lại sẹo teo da, gây rụng tóc có sẹo.<br>- Nhạy cảm ánh sáng, loét miệng/mũi không đau, rụng tóc không sẹo, viêm mạch da (livedo reticularis, xuất huyết).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Thận</td>
+                                <td class="p-4">~50%</td>
+                                <td>Viêm thận lupus (Lupus Nephritis) là biến chứng nặng, từ tiểu máu/protein niệu vi thể đến hội chứng thận hư và suy thận giai đoạn cuối. Cần sinh thiết để phân loại và điều trị.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Thần kinh - Tâm thần</td>
+                                <td class="p-4">~30-40%</td>
+                                <td>(Neuropsychiatric SLE - NPSLE): Co giật, loạn thần, viêm tủy, bệnh lý thần kinh sọ/ngoại biên, rối loạn nhận thức ("sương mù lupus"), đau đầu, trầm cảm, lo âu.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Tim mạch</td>
+                                <td class="p-4">Thường gặp</td>
+                                <td>- <strong>Viêm thanh mạc:</strong> Viêm màng ngoài tim (phổ biến nhất), viêm màng phổi.<br>- <strong>Viêm nội tâm mạc Libman-Sacks:</strong> Sùi vô khuẩn, nguy cơ thuyên tắc.<br>- Xơ vữa động mạch diễn tiến nhanh, tăng nguy cơ nhồi máu cơ tim, đột quỵ.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Phổi</td>
+                                <td class="p-4">~50%</td>
+                                <td>Viêm màng phổi, tràn dịch màng phổi, viêm phổi lupus cấp, xuất huyết phế nang, bệnh phổi kẽ, tăng áp động mạch phổi, hội chứng phổi co rút.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Huyết học</td>
+                                <td class="p-4">Rất phổ biến</td>
+                                <td>- <strong>Thiếu máu:</strong> Thường là thiếu máu trong bệnh mạn tính; có thể là thiếu máu tan máu tự miễn (AIHA).<br>- <strong>Giảm bạch cầu:</strong> Thường gặp nhất là giảm lympho bào (lymphopenia).<br>- <strong>Giảm tiểu cầu:</strong> Xuất huyết giảm tiểu cầu miễn dịch (ITP).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- 3. Các Xét nghiệm Chẩn đoán -->
+            <section id="diagnostics" class="section-title">
+                <h2 class="text-3xl font-bold mb-6 text-pink-700 dark:text-pink-500">3. Các Xét nghiệm Chẩn đoán</h2>
+                <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow">
+                    <table class="w-full text-sm">
+                        <thead class="table-header">
+                            <tr>
+                                <th class="p-4">Loại xét nghiệm</th>
+                                <th class="p-4">Chi tiết</th>
+                                <th class="p-4">Ý nghĩa lâm sàng</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                             <tr>
+                                <td class="p-4 font-semibold" rowspan="5">Miễn dịch học (Tự kháng thể)</td>
+                                <td><strong>ANA (Antinuclear Antibody)</strong></td>
+                                <td class="p-4"><strong>Xét nghiệm sàng lọc tốt nhất.</strong> Độ nhạy >95%. Kết quả âm tính gần như loại trừ chẩn đoán SLE.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anti-dsDNA (Anti-double-stranded DNA)</strong></td>
+                                <td class="p-4"><strong>Độ đặc hiệu cao.</strong> Hiệu giá tương quan với hoạt động bệnh, đặc biệt là viêm thận lupus. Dùng để theo dõi.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anti-Sm (Anti-Smith)</strong></td>
+                                <td class="p-4"><strong>Đặc hiệu nhất cho SLE.</strong> Mặc dù chỉ dương tính ở 20-30% bệnh nhân, nhưng sự hiện diện của nó rất có giá trị chẩn đoán.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anti-Phospholipid (aPL)</strong></td>
+                                <td class="p-4">Gồm: Anti-Cardiolipin, Anti-β2 GP1, Lupus Anticoagulant (LA). Chẩn đoán Hội chứng kháng phospholipid (APS) đi kèm (nguy cơ huyết khối & biến chứng sản khoa).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anti-Ro(SSA), Anti-La(SSB)</strong></td>
+                                <td class="p-4">Liên quan đến lupus da bán cấp (SCLE), lupus sơ sinh (block tim bẩm sinh), và hội chứng Sjögren thứ phát.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold" rowspan="2">Theo dõi hoạt động bệnh</td>
+                                <td><strong>Bổ thể (C3, C4, CH50)</strong></td>
+                                <td class="p-4">Thường <strong>giảm</strong> trong đợt bệnh hoạt động do bị tiêu thụ trong các phản ứng viêm qua trung gian phức hợp miễn dịch.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ESR & CRP</strong></td>
+                                <td class="p-4">ESR thường tăng cao trong đợt cấp. CRP thường chỉ tăng nhẹ; nếu CRP tăng rất cao, cần tìm kiếm nhiễm trùng đi kèm.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 4. Các Tiêu chuẩn Chẩn đoán -->
+            <section id="criteria" class="section-title">
+                <h2 class="text-3xl font-bold mb-6 text-pink-700 dark:text-pink-500">4. Các Tiêu chuẩn Chẩn đoán</h2>
+                <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow">
+                    <table class="w-full text-sm">
+                        <thead class="table-header">
+                            <tr>
+                                <th class="p-4">Tiêu chuẩn</th>
+                                <th class="p-4">Đặc điểm chính</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                            <tr>
+                                <td class="p-4 font-semibold">ACR 1997</td>
+                                <td class="p-4">Cần có <strong>≥ 4/11 tiêu chuẩn</strong> sau: Ban cánh bướm, ban dạng đĩa, nhạy cảm ánh sáng, loét miệng, viêm khớp không bào mòn, viêm thanh mạc, tổn thương thận, tổn thương thần kinh, rối loạn huyết học, rối loạn miễn dịch (anti-dsDNA, anti-Sm, aPL), kháng thể kháng nhân (ANA).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">SLICC 2012</td>
+                                <td class="p-4">Cần có <strong>≥ 4 tiêu chuẩn (ít nhất 1 lâm sàng & 1 miễn dịch)</strong>, HOẶC có viêm thận lupus trên sinh thiết kèm ANA hoặc anti-dsDNA dương tính. Mở rộng thêm các tiêu chuẩn như rụng tóc, các loại ban da khác.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">EULAR/ACR 2019<br><span class="font-normal">(Hiện hành)</span></td>
+                                <td class="p-4">
+                                    <strong>Tiêu chuẩn đầu vào: ANA ≥ 1:80.</strong><br>
+                                    Nếu dương tính, áp dụng hệ thống tính điểm (cần <strong>tổng điểm ≥ 10</strong> và có ít nhất 1 tiêu chuẩn lâm sàng):<br>
+                                    • <strong>Lâm sàng:</strong> Toàn thân (sốt), Huyết học, Thần kinh-tâm thần, Da-niêm mạc, Viêm thanh mạc, Khớp, Thận.<br>
+                                    • <strong>Miễn dịch:</strong> aPL, Bổ thể, Kháng thể đặc hiệu (anti-dsDNA, anti-Sm).
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 5. Nguyên tắc và Điều trị -->
+            <section id="treatment" class="section-title">
+                <h2 class="text-3xl font-bold mb-6 text-pink-700 dark:text-pink-500">5. Nguyên tắc và Điều trị</h2>
+                <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow">
+                     <table class="w-full text-sm">
+                        <thead class="table-header">
+                            <tr>
+                                <th class="p-4">Nhóm thuốc</th>
+                                <th class="p-4">Ví dụ</th>
+                                <th class="p-4">Vai trò & Chỉ định chính</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                            <tr>
+                                <td class="p-4 font-semibold">Thuốc chống sốt rét</td>
+                                <td class="p-4">Hydroxychloroquine (HCQ)</td>
+                                <td class="p-4"><strong>Nền tảng cho mọi bệnh nhân SLE (trừ khi có chống chỉ định).</strong> Điều trị da/khớp, giảm mệt mỏi, giảm bùng phát, giảm tổn thương cơ quan, cải thiện tiên lượng, an toàn trong thai kỳ.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Glucocorticoids</td>
+                                <td class="p-4">Prednisone, Methylprednisolone</td>
+                                <td class="p-4">Chống viêm mạnh. Dùng liều cao để dập tắt các đợt bùng phát nặng, sau đó giảm liều nhanh nhất có thể. Cần quản lý chặt chẽ tác dụng phụ (loãng xương, đái tháo đường, nhiễm trùng).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Ức chế miễn dịch kinh điển</td>
+                                <td class="p-4">Mycophenolate Mofetil (MMF), Azathioprine (AZA), Methotrexate (MTX), Cyclophosphamide (CYC)</td>
+                                <td class="p-4"><strong>Tác nhân tiết kiệm steroid.</strong><br>• <strong>MMF/CYC:</strong> Điều trị tấn công và duy trì cho Viêm thận lupus và các tổn thương nội tạng nặng.<br>• <strong>AZA:</strong> Điều trị duy trì, an toàn trong thai kỳ.<br>• <strong>MTX:</strong> Hiệu quả tốt cho viêm khớp.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Chất ức chế Calcineurin (CNI)</td>
+                                <td class="p-4">Voclosporin, Tacrolimus</td>
+                                <td class="p-4">Chủ yếu trong điều trị Viêm thận lupus (thường kết hợp với MMF và steroid).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Liệu pháp sinh học</td>
+                                <td class="p-4"><strong>Belimumab (kháng BLyS):</strong><br><strong>Anifrolumab (kháng IFNAR1):</strong><br><strong>Rituximab (kháng CD20):</strong></td>
+                                <td class="p-4">Dành cho bệnh hoạt động trung bình-nặng, kháng trị với liệu pháp chuẩn.<br>• <strong>Belimumab:</strong> Cho SLE ngoài thận và Viêm thận lupus.<br>• <strong>Anifrolumab:</strong> Cho SLE ngoài thận, đặc biệt hiệu quả cho da.<br>• <strong>Rituximab:</strong> Dùng off-label cho các ca nặng, kháng trị (thận, huyết học).</td>
+                            </tr>
+                             <tr>
+                                <td class="p-4 font-semibold">Điều trị hỗ trợ</td>
+                                <td class="p-4">Thuốc hạ áp (Ưu tiên ƯCMC/ƯCTT), Statin, Thuốc chống đông, Canxi & Vitamin D</td>
+                                <td class="p-4">Quản lý các bệnh đồng mắc và biến chứng: tăng huyết áp, rối loạn lipid máu, nguy cơ tim mạch, APS, loãng xương do steroid.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Back to top button -->
+        <button id="back-to-top" class="hidden fixed bottom-5 right-5 bg-pink-600 text-white p-3 rounded-full shadow-lg hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-opacity-50 transition-transform transform hover:scale-110">
+             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+        </button>
+        
+        <footer class="mt-12 text-center text-sm text-gray-500 dark:text-gray-400">
+            <p><strong>Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các hướng dẫn Y Khoa cập nhật.</strong></p>
+        </footer>
+    </div>
+    
+    <!-- Watermark Element -->
+    <div class="watermark">TEAMDRCAT</div>
+
+    <script>
+        // Theme toggle logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // Check for saved theme in localStorage
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            // toggle icons inside button
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            // if set via local storage previously
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            } else { // if NOT set via local storage previously
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+
+        // Back to top button logic
+        const backToTopButton = document.getElementById('back-to-top');
+
+        window.onscroll = function() {
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        };
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
+
+
